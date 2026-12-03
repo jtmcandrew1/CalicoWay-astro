@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../site';
+const a = SITE.address;
+const endpoint = SITE.formEndpoint;
+const mapQuery = encodeURIComponent(`${a.street}, ${a.city}, ${a.region} ${a.postalCode}`);
+---
+<Base
+  title="Contact Us"
+  description={`Contact CalicoWay in ${a.city}, Mississippi about custom software, web or mobile app development. Email us or send a message online.`}
+  breadcrumbs={[{ name: 'Contact', path: '/contact' }]}
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'ContactPage', url: `${SITE.url}/contact`, about: { '@id': `${SITE.url}/#business` } }]}
+>
+  <header class="contact-hero">
+    <svg class="contact-hero-paw" viewBox="6 10 104 105" aria-hidden="true"><g><circle cx="72" cy="77" r="37.5"/><circle cx="72.5" cy="21.5" r="11"/><circle cx="36.5" cy="34.5" r="11"/><circle cx="17.5" cy="66.5" r="11"/><circle cx="23.5" cy="103.5" r="11"/></g></svg>
+    <div class="wrap">
+      <span class="eyebrow">Let's talk</span>
+      <h1>Contact us</h1>
+      <p>Have a project in mind, or a system that needs fixing? Drop us a line. We're happy to answer any questions.</p>
+      <ul class="contact-chips">
+        <li><a href={`mailto:${SITE.email}`}><Icon name="mail" size={18} />{SITE.email}</a></li>
+        <li><span><Icon name="pin" size={18} />{a.city}, Mississippi</span></li>
+        <li><span><Icon name="clock" size={18} />Mon–Fri, {SITE.hours.label}</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div>
+        <h2>The office</h2>
+        <ul class="info-list">
+          <li><span class="icon-badge"><Icon name="pin" /></span><div><strong>Address</strong>
+            <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} rel="noopener" target="_blank">{a.street}, {a.city}, {a.region} {a.postalCode}</a></div></li>
+          <li><span class="icon-badge"><Icon name="mail" /></span><div><strong>Email</strong>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a></div></li>
+          <li><span class="icon-badge"><Icon name="clock" /></span><div><strong>Business hours</strong>
+            {SITE.hours.days}: {SITE.hours.label}<br /><span class="muted">Saturday & Sunday: Closed</span></div></li>
+        </ul>
+      </div>
+
+      <div class="card" style="padding:32px">
+        <h2 style="font-size:1.5rem">Send us a message</h2>
+        <form id="contact-form" method="post"
+          action={endpoint || `mailto:${SITE.email}`}
+          enctype={endpoint ? undefined : 'text/plain'}
+          data-endpoint={endpoint} data-email={SITE.email}>
+          <div class="field"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="message">Message *</label><textarea id="message" name="message" required></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="company_site">Leave blank</label><input id="company_site" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+          <button class="btn" type="submit">Send message</button>
+          <noscript><p class="muted" style="margin-top:12px">This form needs JavaScript. You can also email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p></noscript>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    // Anti-spam token and timing (checked by contact.ashx; sign() must match Sign() there).
+    const loaded = Date.now();
+    const sign = (t: number) => (((t % 1000003) * 31 + 17) % 999983).toString(36);
+    const status = form?.querySelector('.form-status') as HTMLElement | null;
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity() || !status) return;
+      const data = new FormData(form);
+      if ((data.get('_gotcha') as string)?.length) return;
+      data.set('_tk', loaded.toString(36));
+      data.set('_sg', sign(loaded));
+      data.set('_el', String(Date.now() - loaded));
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        // No form service configured: open the visitor's email app, pre-filled.
+        const body = `${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`;
+        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Website message from ' + data.get('name'))}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      const btn = form.querySelector('button') as HTMLButtonElement;
+      btn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || out.ok === false) {
+          status.className = 'form-status err';
+          status.textContent = out.error || `Sorry, something went wrong. Please email ${form.dataset.email} instead.`;
+          return;
+        }
+        form.reset();
+        status.className = 'form-status ok';
+        status.textContent = "Thanks! Your message was sent. We'll be in touch soon.";
+      } catch {
+        status.className = 'form-status err';
+        status.textContent = `Sorry, something went wrong. Please email ${form.dataset.email} instead.`;
+      } finally { btn.disabled = false; }
+    });
+  </script>
+</Base>

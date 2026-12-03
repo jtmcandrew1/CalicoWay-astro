@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Mail settings for the contact form (contact.ashx).
+  1. Copy this file to public/mail.config  (or upload it straight to the site root on MochaHost as mail.config).
+  2. Fill in the mailbox password.
+  3. NEVER commit mail.config to git. It is listed in .gitignore.
+  IIS never serves .config files to visitors, so the password is not downloadable.
+-->
+<appSettings>
+  <add key="Mail.Host" value="mail.calicoway.com" />
+  <add key="Mail.Port" value="587" />
+  <add key="Mail.EnableSsl" value="true" />
+  <add key="Mail.User" value="info@calicoway.com" />
+  <add key="Mail.Password" value="PUT-THE-NEW-MAILBOX-PASSWORD-HERE" />
+  <add key="Mail.From" value="info@calicoway.com" />
+  <add key="Mail.To" value="info@calicoway.com" />
+</appSettings>

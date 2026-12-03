@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, SERVICES } from '../site';
+---
+<Base
+  title="CalicoWay | Custom Software, AI, Cloud, Web & Mobile Development in Mississippi"
+  description="CalicoWay builds custom software, AI-powered tools, cloud solutions on Azure, websites, mobile apps and databases for companies across the Gulf Coast and beyond."
+>
+  <section class="hero">
+    <svg class="hero-paw" viewBox="6 10 104 105" aria-hidden="true"><g><circle cx="72" cy="77" r="37.5"/><circle cx="72.5" cy="21.5" r="11"/><circle cx="36.5" cy="34.5" r="11"/><circle cx="17.5" cy="66.5" r="11"/><circle cx="23.5" cy="103.5" r="11"/></g></svg>
+    <div class="wrap">
+      <span class="eyebrow">Custom software · AI · Cloud · Web · Mobile</span>
+      <h1>Software built around your business.</h1>
+      <p class="lead">CalicoWay is a technology company in Diamondhead, Mississippi, building custom software for web, mobile and desktop. We deliver innovative solutions on time and on budget.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/contact">Start a project <Icon name="arrow" size={18} /></a>
+        <a class="btn btn-ghost" href="/services">Explore services</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
+        <h2>Custom software, AI, cloud, web and mobile development services</h2>
+        <p class="muted">From a new mobile app to a legacy system that needs a modern home, our team covers the full lifecycle: analysis, prototyping, development, testing and support.</p>
+      </div>
+      <div class="grid grid-4">
+        {SERVICES.map((s) => (
+          <a class="card" href={`/services#${s.id}`}>
+            <div class="icon-badge"><Icon name={s.icon} /></div>
+            <h3>{s.title}</h3>
+            <p>{s.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap grid grid-2">
+      <div>
+        <span class="eyebrow">We are CalicoWay</span>
+        <h2>Technology that brings real value to daily operations</h2>
+        <p>CalicoWay is an IT solutions company specializing in custom software development, web and mobile applications, and IT consulting. We believe that when technology is properly implemented, it can transform an organization.</p>
+        <p>Our expertise across web applications, databases, platforms and languages, combined with our drive to deliver results, has helped CalicoWay grow into a new kind of technology company.</p>
+        <a href="/about">More about us →</a>
+      </div>
+      <div class="card">
+        <h3>What our clients get</h3>
+        <ul class="checklist">
+          <li><Icon name="check" size={20} /> Increased productivity and better performance</li>
+          <li><Icon name="check" size={20} /> Reduced costs and greater flexibility</li>
+          <li><Icon name="check" size={20} /> Working prototypes early, so you see progress</li>
+          <li><Icon name="check" size={20} /> Full visibility into your project and team</li>
+          <li><Icon name="check" size={20} /> Projects delivered on time and on budget</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Have a project in mind?</h2>
+          <p>Tell us about it. We're happy to answer any questions.</p>
+        </div>
+        <div class="hero-actions" style="margin:0">
+          <a class="btn" href="/contact">Contact us</a>
+          <a class="btn btn-ghost" href={`mailto:${SITE.email}`}>Email us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

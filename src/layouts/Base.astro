@@ -1,0 +1,163 @@
+---
+import { SITE, NAV } from '../site';
+import Brand from '../components/Brand.astro';
+import '../styles/global.css';
+
+interface Crumb { name: string; path: string }
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbs?: Crumb[];
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description, breadcrumbs = [], jsonLd = [], noindex = false } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const canonical = SITE.url + (path === '/' ? '/' : path.replace(/\/$/, ''));
+const fullTitle = path === '/' ? title : `${title} | ${SITE.name}`;
+const ogImage = new URL('/og-image.png', SITE.url).href;
+const year = new Date().getFullYear();
+const a = SITE.address;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE.url}/#business`,
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: SITE.url,
+  logo: `${SITE.url}/logo.png`,
+  image: ogImage,
+  description: SITE.description,
+  email: SITE.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: a.street,
+    addressLocality: a.city,
+    addressRegion: a.region,
+    postalCode: a.postalCode,
+    addressCountry: a.country,
+  },
+  areaServed: 'US',
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: SITE.hours.open,
+    closes: SITE.hours.close,
+  }],
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  publisher: { '@id': `${SITE.url}/#business` },
+};
+const crumbLd = breadcrumbs.length
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumbs].map((c, i) => ({
+        '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, SITE.url).href,
+      })),
+    }]
+  : [];
+const allLd = [business, website, ...crumbLd, ...jsonLd];
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+  <meta name="theme-color" content="#14213d" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="preload" href="/fonts/marcellus-sc-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/questrial-400.woff2" as="font" type="font/woff2" crossorigin />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  {allLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <Brand size={52} />
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
+      <label for="nav-toggle" class="nav-btn"><span></span><b class="sr-only">Menu</b></label>
+      <nav aria-label="Main">
+        <ul>
+          {NAV.map((n) => (
+            <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+        <a class="btn btn-sm" href="/contact">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {breadcrumbs.length > 0 && (
+      <nav class="crumbs wrap" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          {breadcrumbs.map((c, i) => (
+            <li>{i === breadcrumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <Brand size={44} light />
+        <p class="muted">Custom software, web and mobile development and IT consulting from the Mississippi Gulf Coast.</p>
+      </div>
+      <div>
+        <h2 class="footer-h">Company</h2>
+        <ul class="plain">
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/technology">Technology</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <address>
+          {a.street}<br />{a.city}, {a.region} {a.postalCode}<br />
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </address>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© {year} {SITE.legalName}. All rights reserved.</span>
+      <span><a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a></span>
+    </div>
+  </footer>
+</body>
+</html>

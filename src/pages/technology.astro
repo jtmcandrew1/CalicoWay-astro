@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+
+const groups = [
+  { icon: 'code', title: 'Languages', items: ['C#', 'TypeScript', 'JavaScript', 'Java', 'C++', 'VB.NET', 'SQL / T-SQL'] },
+  { icon: 'globe', title: 'Web', items: ['ASP.NET Core', 'Angular', 'React', 'HTML5 & CSS', 'REST & Web APIs', 'Node.js', 'Static sites'] },
+  { icon: 'phone', title: 'Mobile', items: ['iOS', 'Android', 'Cross-platform apps', 'Progressive web apps'] },
+  { icon: 'database', title: 'Databases', items: ['Microsoft SQL Server', 'Azure SQL', 'MySQL', 'PostgreSQL', 'Oracle', 'Document databases'] },
+  { icon: 'cloud', title: 'Cloud & platforms', items: ['.NET', 'Microsoft Azure', 'Azure App Service & Functions', 'Cloud-native & serverless', 'Containers', 'REST APIs & microservices'] },
+  { icon: 'sparkle', title: 'AI & data', items: ['Large language models (LLMs)', 'AI assistants & chatbots', 'Document processing', 'Smart search', 'Power BI', 'Power BI Report Server'] },
+  { icon: 'refresh', title: 'Legacy we modernize', items: ['Classic ASP', 'ASP.NET Web Forms & MVC', 'Visual Basic 6', 'Visual FoxPro', 'MS Access', 'WCF', 'SSRS', 'Crystal Reports'] },
+];
+---
+<Base
+  title="Technology"
+  description="The languages, frameworks, databases and platforms CalicoWay uses: C#, .NET, ASP.NET Core, Angular, React, SQL Server, Microsoft Azure, AI and LLM integration, Power BI, iOS, Android and modernization of legacy systems."
+  breadcrumbs={[{ name: 'Technology', path: '/technology' }]}
+>
+  <header class="page-head-img" style="--bg: url('/images/technology-banner.webp?v=2')">
+    <div class="wrap">
+      <h1>Technology</h1>
+      <p>Innovative solutions built with proven tools, chosen to fit your project, team and budget.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap approach">
+      <div class="approach-intro">
+        <span class="eyebrow">How we work</span>
+        <h2>The right technology, chosen for your goals</h2>
+        <p>Your business depends on adapting to technology changes that streamline operations and connect processes across the company. We help you understand, manage and extend the systems you already rely on, and add new ones only where they bring real value.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-num">1</span><div><h3>Start with your goals</h3><p>We learn how your business runs and what success looks like before talking tools.</p></div></li>
+        <li><span class="step-num">2</span><div><h3>Shape the strategy</h3><p>Collaboration and brainstorming turn those goals into a clear project plan.</p></div></li>
+        <li><span class="step-num">3</span><div><h3>Pick the right tools</h3><p>Methods and technologies are matched to the solution and the resources you want to commit.</p></div></li>
+        <li><span class="step-num">4</span><div><h3>Build, test and support</h3><p>Working prototypes early, thorough testing, and support after launch.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section tech-stack">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Our toolkit</span>
+        <h2>Technologies we work with</h2>
+        <p>Modern frameworks for new work, deep experience with the systems you already run.</p>
+      </div>
+      <div class="grid grid-3">
+        {groups.map((g) => (
+          <div class={g.icon === 'refresh' ? 'tech-card tech-card-wide' : 'tech-card'}>
+            <div class="tech-card-head">
+              <span class="tech-icon"><Icon name={g.icon} size={26} /></span>
+              <h3>{g.title}</h3>
+            </div>
+            <ul class="tech-tags">{g.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

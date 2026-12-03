@@ -1,0 +1,14 @@
+---
+// CalicoWay wordmark: paw + "CalicoWay" (Marcellus SC) + "Software Solutions" spread to the same width.
+import Logo from './Logo.astro';
+interface Props { size?: number; light?: boolean }
+const { size = 50, light = false } = Astro.props;
+const tagline = 'Software Solutions';
+---
+<a class:list={['brand', { 'brand-light': light }]} href="/" aria-label="CalicoWay Software Solutions home" style={`--paw:${size}px`}>
+  <Logo size={size} />
+  <span class="brand-text" aria-hidden="true">
+    <span class="brand-name">CalicoWay</span>
+    <span class="brand-tag">{[...tagline].map((c) => <span>{c === ' ' ? ' ' : c}</span>)}</span>
+  </span>
+</a>

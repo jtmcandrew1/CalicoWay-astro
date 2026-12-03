@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base
+  title="About Us"
+  description="Learn about CalicoWay, a Mississippi software development and IT consulting company focused on partnership, transparency and delivering custom solutions on time and on budget."
+  breadcrumbs={[{ name: 'About', path: '/about' }]}
+>
+  <header class="page-head-img" style="--bg: url('/images/about-banner.webp')">
+    <div class="wrap">
+      <h1>About CalicoWay</h1>
+      <p>A custom software development and IT consulting company based in Diamondhead, Mississippi.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div>
+        <h2>Our company</h2>
+        <p>CalicoWay designs and builds custom software, websites, mobile apps, databases and business portals. We work closely with each client to understand how their business runs, choose the right technology, and deliver software that makes daily operations faster, simpler and more reliable.</p>
+        <p>Our results show up as increased productivity, enhanced performance, reduced costs and greater flexibility for our clients and partners.</p>
+      </div>
+      <div class="grid" style="gap:18px">
+        <div class="card">
+          <div class="icon-badge"><Icon name="compass" /></div>
+          <h3>Our mission</h3>
+          <p>To deliver effectively designed, enterprise-scale custom applications and web, mobile and cloud solutions on time and within budget. Our software development process ensures high quality of service and successful delivery.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge"><Icon name="layout" /></div>
+          <h3>Our vision</h3>
+          <p>Our client-centric model gives every client a dedicated team of experts, with full visibility into their project. We emphasize partnership, trust and collaborative problem solving.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge"><Icon name="chart" /></div>
+          <h3>Our expertise</h3>
+          <p>Specialized industry knowledge lets us understand the challenges in your competitive space and turn proven technologies into solutions that match your goals. Our flexible methodology adapts to a diverse customer base.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap">
+      <div class="cta">
+        <div><h2>Let's work together</h2><p>See how we can help with your next project.</p></div>
+        <a class="btn" href="/contact">Contact us</a>
+      </div>
+    </div>
+  </section>
+</Base>

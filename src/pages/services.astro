@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, SERVICES } from '../site';
+
+const serviceLd = SERVICES.map((s) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.title,
+  description: s.summary,
+  url: `${SITE.url}/services#${s.id}`,
+  provider: { '@id': `${SITE.url}/#business` },
+  areaServed: 'US',
+}));
+---
+<Base
+  title="Software Development & IT Services"
+  description="Custom software development, AI integration, website and mobile app development, Azure cloud solutions, DBA services, business portals, legacy migration, Power BI reporting and IT consulting from CalicoWay."
+  breadcrumbs={[{ name: 'Services', path: '/services' }]}
+  jsonLd={serviceLd}
+>
+  <header class="page-head-img" style="--bg: url('/images/services-banner.webp?v=2')">
+    <div class="wrap">
+      <h1>Our services</h1>
+      <p>CalicoWay is a creative technology company providing custom software solutions for web, mobile and desktop.</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:24px">
+    <div class="wrap">
+      <nav aria-label="Services on this page" style="margin-bottom:16px">
+        <ul class="tags">
+          {SERVICES.map((s) => <li><a href={`#${s.id}`} style="text-decoration:none;color:inherit">{s.title}</a></li>)}
+        </ul>
+      </nav>
+      {SERVICES.map((s) => (
+        <article class="service" id={s.id}>
+          <div class="icon-badge"><Icon name={s.icon} size={26} /></div>
+          <div>
+            <h2 style="font-size:1.5rem">{s.title}</h2>
+            {s.body.map((p) => <p>{p}</p>)}
+          </div>
+          {'image' in s ? <img class="service-img" src={s.image.src} width={s.image.width} height={s.image.height} alt={s.image.alt} loading="lazy" decoding="async" /> : <div />}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap">
+      <div class="cta">
+        <div><h2>Not sure which service you need?</h2><p>Describe the problem. We'll recommend the right approach.</p></div>
+        <a class="btn" href="/contact">Talk to us</a>
+      </div>
+    </div>
+  </section>
+</Base>
